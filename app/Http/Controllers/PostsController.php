@@ -13,7 +13,7 @@ class PostsController extends Controller
      */
     public function getRequestJson(Request $request)
     {
-        $url = 'http://localhost:9000/posts';
+        $url = 'http://localhost:8000/posts';
         $headers = ['Accept: application/json'];
         //  Initiate curl
         $ch = curl_init();
@@ -42,7 +42,7 @@ class PostsController extends Controller
      */
     public function postRequestJson(Request $request)
     {
-        $url = 'http://localhost:9000/posts';
+        $url = 'http://localhost:8000/posts';
         $headers = ['Accept: application/json', 'Content-Type: application/json'];
         $data = array(
             "title" => "Ini adalah Title",
