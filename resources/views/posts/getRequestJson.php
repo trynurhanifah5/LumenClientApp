@@ -19,16 +19,36 @@
             </thead>
             <tbody>
                 <?php
-                    foreach($results as $result) {
+                    $rows = is_array($results ?? null) ? $results : [];
+
+                    // Jika respons JSON terbungkus di key 'data' (mis. {"data": [...]})
+                    if (isset($rows['data']) && is_array($rows['data'])) {
+                        $rows = $rows['data'];
+                    }
+
+                    $hasRow = false;
+                    foreach ($rows as $result) {
+                        if (is_object($result)) {
+                            $result = (array) $result;
+                        }
+                        if (!is_array($result) || !array_key_exists('id', $result)) {
+                            continue;
+                        }
+
+                        $hasRow = true;
                         echo "<tr>";
-                        echo "<td>".$result['id']."</td>";
-                        echo "<td>".$result['user_id']."</td>";
-                        echo "<td>".$result['title']."</td>";
-                        echo "<td>".$result['status']."</td>";
-                        echo "<td>".$result['content']."</td>";
-                        echo "<td>".$result['created_at']."</td>";
-                        echo "<td>".$result['updated_at']."</td>";
+                        echo "<td>" . htmlspecialchars((string) ($result['id'] ?? '')) . "</td>";
+                        echo "<td>" . htmlspecialchars((string) ($result['user_id'] ?? '')) . "</td>";
+                        echo "<td>" . htmlspecialchars((string) ($result['title'] ?? '')) . "</td>";
+                        echo "<td>" . htmlspecialchars((string) ($result['status'] ?? '')) . "</td>";
+                        echo "<td>" . htmlspecialchars((string) ($result['content'] ?? '')) . "</td>";
+                        echo "<td>" . htmlspecialchars((string) ($result['created_at'] ?? '')) . "</td>";
+                        echo "<td>" . htmlspecialchars((string) ($result['updated_at'] ?? '')) . "</td>";
                         echo "</tr>";
+                    }
+
+                    if (!$hasRow) {
+                        echo '<tr><td colspan="7" class="text-center">Data tidak tersedia atau format respons tidak sesuai.</td></tr>';
                     }
                 ?>
             </tbody>
